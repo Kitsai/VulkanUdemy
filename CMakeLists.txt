@@ -1,8 +1,6 @@
 cmake_minimum_required(VERSION 3.23)
-project(vulkan_udemy CXX)
 
-include(FetchContent)
-
+# Compiler must be set BEFORE the project() call
 if(NOT CMAKE_CXX_COMPILER_ID MATCHES "Clang")
     message(STATUS "Setting Clang as compiler.")
     set(CMAKE_C_COMPILER clang CACHE STRING "C compiler" FORCE)
@@ -15,6 +13,13 @@ endif()
 if(WIN32)
     set(CMAKE_C_COMPILER_FRONTEND_VARIANT "GNU" CACHE STRING "Use GNU-style Clang on Windows" FORCE)
     set(CMAKE_CXX_COMPILER_FRONTEND_VARIANT "GNU" CACHE STRING "Use GNU-style Clang on Windows" FORCE)
+endif()
+
+project(vulkan_udemy C CXX)
+
+include(FetchContent)
+
+if(WIN32)
 
     # Find Windows SDK and MSVC library paths
     # These paths are standard for Visual Studio 2022 installations
